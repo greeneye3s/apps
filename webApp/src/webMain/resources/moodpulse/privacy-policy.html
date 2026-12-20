@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chính sách quyền riêng tư của ứng dụng MoodPulse.">
+  <title>Chính sách quyền riêng tư — MoodPulse</title>
+  <script>
+    (() => {
+      const language = (navigator.languages?.[0] || navigator.language || "vi").toLowerCase();
+      const pageByLanguage = {
+        vi: "privacy-policy.html",
+        en: "privacy-policy-en.html",
+        es: "privacy-policy-es.html",
+        pt: "privacy-policy-pt-br.html",
+        ja: "privacy-policy-ja.html",
+        ko: "privacy-policy-ko.html",
+        zh: "privacy-policy-zh-cn.html",
+        id: "privacy-policy-id.html",
+        fr: "privacy-policy-fr.html",
+        de: "privacy-policy-de.html"
+      };
+      const page = pageByLanguage[language.split("-")[0]] || "privacy-policy.html";
+      if (page !== "privacy-policy.html") window.location.replace(page);
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #202124; background: #f8f9fa; }
+    body { margin: 0; padding: 32px 16px; }
+    main { box-sizing: border-box; max-width: 800px; margin: auto; padding: 36px clamp(20px, 5vw, 56px); background: white; border-radius: 16px; box-shadow: 0 2px 12px #00000012; line-height: 1.65; }
+    h1, h2 { line-height: 1.25; } h1 { color: #087a59; } h2 { margin-top: 32px; font-size: 1.25rem; }
+    a { color: #087a59; } li { margin: 8px 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding-bottom: 18px; border-bottom: 1px solid #e8eaed; }
+    nav a { display: inline-block; padding: 6px 10px; border-radius: 8px; background: #eef5f2; text-decoration: none; font-size: .9rem; }
+    .meta { color: #5f6368; } .notice { padding: 12px 16px; border-left: 4px solid #e6a700; background: #fff8e1; }
+    @media (max-width: 520px) { body { padding: 0; } main { border-radius: 0; padding-top: 24px; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Chọn ngôn ngữ chính sách">
+    <a href="privacy-policy.html" lang="vi" aria-current="page">Tiếng Việt</a>
+    <a href="privacy-policy-en.html" lang="en">English</a>
+    <a href="privacy-policy-es.html" lang="es">Español</a>
+    <a href="privacy-policy-pt-br.html" lang="pt-BR">Português (Brasil)</a>
+    <a href="privacy-policy-ja.html" lang="ja">日本語</a>
+    <a href="privacy-policy-ko.html" lang="ko">한국어</a>
+    <a href="privacy-policy-zh-cn.html" lang="zh-CN">简体中文</a>
+    <a href="privacy-policy-id.html" lang="id">Bahasa Indonesia</a>
+    <a href="privacy-policy-fr.html" lang="fr">Français</a>
+    <a href="privacy-policy-de.html" lang="de">Deutsch</a>
+  </nav>
+  <h1>Chính sách quyền riêng tư của MoodPulse</h1>
+  <p class="meta"><strong>Ngày có hiệu lực:</strong> 20/12/2026<br>
+  <strong>Nhà phát triển:</strong> GreenEyeSymbol<br>
+  <strong>Email liên hệ:</strong> greeneyesymbol@gmail.com<br>
+  <strong>Ứng dụng:</strong> MoodPulse</p>
+
+  <p>MoodPulse là ứng dụng ghi nhận cảm xúc cá nhân. Chính sách này giải thích dữ liệu nào được xử lý khi bạn dùng ứng dụng, dữ liệu được lưu ở đâu và cách liên hệ với chúng tôi.</p>
+
+  <h2>1. Đối tượng sử dụng</h2>
+  <p>MoodPulse dành cho người dùng từ <strong>13 tuổi trở lên</strong>. Ứng dụng không được thiết kế hoặc chủ đích hướng đến trẻ dưới 13 tuổi.</p>
+
+  <h2>2. Dữ liệu được lưu trên thiết bị</h2>
+  <p>Bạn có thể nhập và lưu:</p>
+  <ul><li>Điểm hoặc trạng thái cảm xúc theo ngày.</li><li>Ghi chú cá nhân.</li><li>Tùy chọn ngôn ngữ, lời nhắc và một số cài đặt ứng dụng.</li><li>Mã PIN bảo vệ ứng dụng nếu bạn bật tính năng này.</li></ul>
+  <p>Nhật ký cảm xúc và ghi chú được lưu trong vùng dữ liệu riêng của ứng dụng trên thiết bị. Ứng dụng mã hóa trường điểm cảm xúc và ghi chú trong cơ sở dữ liệu cục bộ; một số thông tin như ngày ghi nhận và cài đặt cần thiết để ứng dụng hoạt động có thể được lưu riêng.</p>
+  <p>MoodPulse hiện không cung cấp tài khoản người dùng hoặc tính năng đồng bộ nhật ký lên máy chủ của MoodPulse.</p>
+
+  <h2>3. Dữ liệu chẩn đoán qua Firebase Crashlytics</h2>
+  <p>Chúng tôi dự định sử dụng <strong>Google Firebase Crashlytics</strong> để phát hiện sự cố và cải thiện độ ổn định của MoodPulse. Khi Crashlytics được tích hợp và bật, Google có thể xử lý thông tin kỹ thuật như:</p>
+  <ul><li>Thông tin về sự cố, lỗi và dấu vết kỹ thuật liên quan.</li><li>Loại thiết bị, phiên bản hệ điều hành và phiên bản ứng dụng.</li><li>Thông tin trạng thái ứng dụng cần thiết để phân tích sự cố.</li></ul>
+  <p>Crashlytics không nhằm thu thập nội dung nhật ký cảm xúc hoặc ghi chú của bạn. Chúng tôi sẽ không chủ động đưa nội dung đó vào báo cáo chẩn đoán.</p>
+  <p>Dữ liệu Crashlytics được Google xử lý theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a> và <a href="https://firebase.google.com/support/privacy">thông tin quyền riêng tư của Firebase</a>.</p>
+
+  <h2>4. Thông báo nhắc nhở</h2>
+  <p>Nếu bạn bật lời nhắc, MoodPulse có thể lên lịch thông báo cục bộ trên thiết bị. Ứng dụng có thể yêu cầu quyền thông báo của hệ điều hành. Bạn có thể từ chối hoặc thu hồi quyền này trong cài đặt thiết bị; khi đó lời nhắc có thể không hiển thị.</p>
+
+  <h2>5. Lưu trữ, sao lưu và xóa dữ liệu</h2>
+  <p>Nhật ký được lưu trên thiết bị. Android trong cấu hình hiện tại đặt <code>allowBackup="false"</code>. Trên iOS, dữ liệu ứng dụng được lưu trên thiết bị. Việc sao lưu hoặc xóa dữ liệu có thể phụ thuộc vào cài đặt và cách hoạt động của iOS. Khi bạn xóa ứng dụng, dữ liệu ứng dụng trên thiết bị thường được gỡ cùng ứng dụng; dữ liệu có trong bản sao lưu, nếu có, có thể vẫn được giữ theo chính sách và cài đặt của Apple.</p>
+  <p>Khi bạn xóa dữ liệu ứng dụng hoặc gỡ MoodPulse, dữ liệu cục bộ có thể bị xóa theo hành vi của hệ điều hành. Bản sao lưu do hệ điều hành hoặc dịch vụ thiết bị tạo ra, nếu có, có thể tuân theo chính sách và cài đặt riêng của nền tảng. MoodPulse không thể xóa bản sao lưu do bên thứ ba quản lý.</p>
+
+  <h2>6. Chia sẻ dữ liệu</h2>
+  <p>MoodPulse không bán dữ liệu nhật ký cảm xúc hoặc ghi chú. Ứng dụng hiện không cung cấp tính năng tải nhật ký lên máy chủ của MoodPulse. Nếu Crashlytics được bật, dữ liệu chẩn đoán sẽ được chuyển đến Google để phục vụ phân tích sự cố như mô tả ở trên.</p>
+  <p>Nếu sau này ứng dụng thêm dịch vụ, SDK hoặc tính năng đồng bộ khác có xử lý dữ liệu, chính sách này sẽ được cập nhật trước khi tính năng đó được cung cấp.</p>
+
+  <h2>7. Bảo mật</h2>
+  <p>Chúng tôi dùng các biện pháp kỹ thuật trong ứng dụng để bảo vệ dữ liệu cục bộ, bao gồm mã hóa một số trường nhạy cảm và dùng kho lưu trữ bảo mật của hệ điều hành cho khóa/PIN. Không có phương thức lưu trữ hoặc truyền dữ liệu nào bảo đảm an toàn tuyệt đối; bạn nên bảo vệ thiết bị bằng khóa màn hình và giữ hệ điều hành cập nhật.</p>
+
+  <h2>8. Quyền riêng tư và lựa chọn của bạn</h2>
+  <p>Bạn có thể:</p>
+  <ul><li>Không nhập thông tin vào ứng dụng.</li><li>Tắt hoặc thu hồi quyền thông báo trong cài đặt thiết bị.</li><li>Xóa dữ liệu ứng dụng hoặc gỡ cài đặt MoodPulse để xóa dữ liệu cục bộ, tùy hành vi của nền tảng.</li><li>Liên hệ với chúng tôi nếu có câu hỏi về chính sách này.</li></ul>
+
+  <h2>9. Quyền riêng tư của trẻ em</h2>
+  <p>MoodPulse dành cho người từ 13 tuổi trở lên và không chủ đích thu thập dữ liệu cá nhân của trẻ dưới 13 tuổi. Nếu bạn cho rằng trẻ dưới 13 tuổi đã cung cấp dữ liệu cho chúng tôi, vui lòng liên hệ qua email bên dưới để được hỗ trợ.</p>
+
+  <h2>10. Thay đổi chính sách</h2>
+  <p>Chúng tôi có thể cập nhật chính sách này khi ứng dụng hoặc cách xử lý dữ liệu thay đổi. Phiên bản mới sẽ được đăng tại trang này cùng ngày có hiệu lực cập nhật.</p>
+
+  <h2>11. Liên hệ</h2>
+  <p><strong>GreenEyeSymbol</strong><br><strong>Email:</strong> greeneyesymbol@gmail.com</p>
+</main>
+</body>
+</html>

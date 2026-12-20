@@ -16,11 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import greeneye.shared.generated.resources.Res
 import greeneye.shared.generated.resources.greeneye
+import greeneye.shared.generated.resources.moodpulse
 import org.jetbrains.compose.resources.painterResource
 
 // Dữ liệu mẫu ứng dụng
@@ -31,8 +33,115 @@ data class AppProject(
     val rating: Float,
     val downloads: String,
     val description: String,
-    val iconEmoji: String
+    val iconEmoji: String,
+    val iconResource: org.jetbrains.compose.resources.DrawableResource? = null
 )
+
+enum class SiteLanguage(val tag: String, val label: String) {
+    Vietnamese("vi", "Tiếng Việt"), English("en", "English"), Spanish("es", "Español"),
+    Portuguese("pt-BR", "Português (Brasil)"), Japanese("ja", "日本語"), Korean("ko", "한국어"),
+    Chinese("zh-CN", "简体中文"), Indonesian("id", "Bahasa Indonesia"), French("fr", "Français"), German("de", "Deutsch")
+}
+
+private fun detectSiteLanguage(): SiteLanguage {
+    val tag = kotlinx.browser.window.navigator.language.lowercase()
+    return when {
+        tag.startsWith("en") -> SiteLanguage.English
+        tag.startsWith("es") -> SiteLanguage.Spanish
+        tag.startsWith("pt") -> SiteLanguage.Portuguese
+        tag.startsWith("ja") -> SiteLanguage.Japanese
+        tag.startsWith("ko") -> SiteLanguage.Korean
+        tag.startsWith("zh") -> SiteLanguage.Chinese
+        tag.startsWith("id") -> SiteLanguage.Indonesian
+        tag.startsWith("fr") -> SiteLanguage.French
+        tag.startsWith("de") -> SiteLanguage.German
+        else -> SiteLanguage.Vietnamese
+    }
+}
+
+private data class SiteStrings(
+    val verified: String, val welcome: String, val intro: String, val all: String,
+    val categories: List<String>, val appCategories: List<String>, val newLabel: String,
+    val privacy: String, val appDescription: String, val play: String
+)
+
+private fun strings(language: SiteLanguage): SiteStrings = when (language) {
+    SiteLanguage.Vietnamese -> SiteStrings("Nhà phát triển đã xác minh trên Google Play", "Chào mừng đến với không gian ứng dụng của tôi", "Khám phá các sản phẩm ứng dụng di động và trò chơi chất lượng cao được phát hành chính thức trên Google Play.", "Tất cả", listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất"), listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất"), "Mới", "Chính sách quyền riêng tư", "Mô tả ứng dụng", "Xem trên Google Play")
+    SiteLanguage.English -> SiteStrings("Google Play Verified Developer", "Welcome to my app portfolio", "Explore quality mobile apps and games officially published on Google Play.", "All", listOf("Games", "Productivity", "Sports", "Health & Fitness"), listOf("Games", "Productivity", "Sports", "Health & Fitness"), "New", "Privacy Policy", "About this app", "View on Google Play")
+    SiteLanguage.Spanish -> SiteStrings("Desarrollador verificado de Google Play", "Bienvenido a mi catálogo de aplicaciones", "Descubre aplicaciones y juegos móviles de calidad publicados oficialmente en Google Play.", "Todas", listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar"), listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar"), "Nueva", "Política de privacidad", "Acerca de la aplicación", "Ver en Google Play")
+    SiteLanguage.Portuguese -> SiteStrings("Desenvolvedor verificado do Google Play", "Bem-vindo ao meu portfólio de aplicativos", "Conheça aplicativos e jogos móveis de qualidade publicados oficialmente no Google Play.", "Todos", listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness"), listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness"), "Novo", "Política de Privacidade", "Sobre o aplicativo", "Ver no Google Play")
+    SiteLanguage.Japanese -> SiteStrings("Google Play 認定デベロッパー", "アプリポートフォリオへようこそ", "Google Playで公開されている高品質なアプリやゲームをご覧ください。", "すべて", listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス"), listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス"), "新着", "プライバシーポリシー", "アプリの説明", "Google Playで見る")
+    SiteLanguage.Korean -> SiteStrings("Google Play 인증 개발자", "앱 포트폴리오에 오신 것을 환영합니다", "Google Play에 정식 출시된 고품질 모바일 앱과 게임을 살펴보세요.", "전체", listOf("게임", "생산성", "스포츠", "건강/피트니스"), listOf("게임", "생산성", "스포츠", "건강/피트니스"), "신규", "개인정보 처리방침", "앱 설명", "Google Play에서 보기")
+    SiteLanguage.Chinese -> SiteStrings("Google Play 认证开发者", "欢迎浏览我的应用作品集", "探索已在 Google Play 正式发布的优质移动应用和游戏。", "全部", listOf("游戏", "效率", "体育", "健康与健身"), listOf("游戏", "效率", "体育", "健康与健身"), "新品", "隐私政策", "应用介绍", "在 Google Play 中查看")
+    SiteLanguage.Indonesian -> SiteStrings("Developer Terverifikasi Google Play", "Selamat datang di portofolio aplikasi saya", "Jelajahi aplikasi dan game berkualitas yang resmi dirilis di Google Play.", "Semua", listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran"), listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran"), "Baru", "Kebijakan Privasi", "Tentang aplikasi", "Lihat di Google Play")
+    SiteLanguage.French -> SiteStrings("Développeur vérifié Google Play", "Bienvenue dans mon portfolio d’applications", "Découvrez des applications et jeux mobiles de qualité publiés officiellement sur Google Play.", "Tout", listOf("Jeux", "Productivité", "Sports", "Santé et forme"), listOf("Jeux", "Productivité", "Sports", "Santé et forme"), "Nouveau", "Politique de confidentialité", "À propos de l’application", "Voir sur Google Play")
+    SiteLanguage.German -> SiteStrings("Von Google Play bestätigter Entwickler", "Willkommen in meinem App-Portfolio", "Entdecken Sie hochwertige Apps und Spiele, die offiziell bei Google Play veröffentlicht wurden.", "Alle", listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness"), listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness"), "Neu", "Datenschutzerklärung", "App-Beschreibung", "Bei Google Play ansehen")
+}
+
+private fun moodPulseDescription(language: SiteLanguage): String = when (language) {
+    SiteLanguage.Vietnamese -> "MoodPulse giúp bạn ghi nhận cảm xúc mỗi ngày, thêm ghi chú cá nhân và theo dõi hành trình cảm xúc theo thời gian. Nhật ký được lưu trên thiết bị; bạn có thể bật lời nhắc và bảo vệ ứng dụng bằng mã PIN."
+    SiteLanguage.English -> "MoodPulse helps you record daily moods, add personal notes, and follow your emotional journey over time. Your journal is stored on your device; you can enable reminders and protect the app with a PIN."
+    SiteLanguage.Spanish -> "MoodPulse te ayuda a registrar tu estado de ánimo diario, añadir notas personales y seguir tu evolución emocional. El diario se guarda en tu dispositivo; puedes activar recordatorios y proteger la aplicación con un PIN."
+    SiteLanguage.Portuguese -> "O MoodPulse ajuda você a registrar seu humor diariamente, adicionar anotações pessoais e acompanhar sua jornada emocional. O diário fica no dispositivo; você pode ativar lembretes e proteger o app com um PIN."
+    SiteLanguage.Japanese -> "MoodPulseでは、毎日の気分や個人的なメモを記録し、気分の変化を振り返ることができます。記録は端末に保存されます。リマインダーやPINによるアプリ保護も利用できます。"
+    SiteLanguage.Korean -> "MoodPulse에서 매일의 감정과 개인 메모를 기록하고 시간에 따른 감정 변화를 살펴보세요. 기록은 기기에 저장되며 알림을 켜고 PIN으로 앱을 보호할 수 있습니다."
+    SiteLanguage.Chinese -> "MoodPulse 可帮助您记录每日情绪、添加个人笔记并回顾情绪变化。日记保存在您的设备上；您可以启用提醒并使用 PIN 保护应用。"
+    SiteLanguage.Indonesian -> "MoodPulse membantu Anda mencatat suasana hati harian, menambahkan catatan pribadi, dan melihat perjalanan emosi dari waktu ke waktu. Jurnal disimpan di perangkat; Anda dapat mengaktifkan pengingat dan melindungi aplikasi dengan PIN."
+    SiteLanguage.French -> "MoodPulse vous aide à noter votre humeur chaque jour, à ajouter des notes personnelles et à suivre votre évolution émotionnelle. Votre journal reste sur l’appareil ; vous pouvez activer des rappels et protéger l’application avec un code PIN."
+    SiteLanguage.German -> "Mit MoodPulse können Sie Ihre tägliche Stimmung und persönliche Notizen festhalten und Ihre emotionale Entwicklung verfolgen. Ihr Tagebuch wird auf dem Gerät gespeichert; Erinnerungen und App-Schutz per PIN sind verfügbar."
+}
+
+private fun localizedAppDescription(app: AppProject, language: SiteLanguage): String {
+    if (app.id == "4") return moodPulseDescription(language)
+    return when (language) {
+        SiteLanguage.Vietnamese -> app.description
+        SiteLanguage.English -> when (app.id) {
+            "1" -> "A top-down electric car driving simulator optimized for portrait screens, with a smart booking system and online tournaments."
+            "2" -> "Track business financial metrics such as EPS, ROE, and ROIC, with smart asset management tools."
+            else -> "A professional martial arts training system with workouts, review questions, and competition-standard technique guides."
+        }
+        SiteLanguage.Spanish -> when (app.id) {
+            "1" -> "Simulador de conducción de coches eléctricos en vista cenital, optimizado para pantalla vertical, con reservas inteligentes y torneos en línea."
+            "2" -> "Sigue métricas financieras empresariales como EPS, ROE y ROIC con herramientas inteligentes de gestión de activos."
+            else -> "Sistema profesional de entrenamiento de artes marciales con ejercicios, preguntas de repaso y técnicas para competición."
+        }
+        SiteLanguage.Portuguese -> when (app.id) {
+            "1" -> "Simulador de direção de carro elétrico em visão superior, otimizado para telas verticais, com reservas inteligentes e torneios online."
+            "2" -> "Acompanhe métricas financeiras empresariais como EPS, ROE e ROIC com ferramentas inteligentes de gestão de ativos."
+            else -> "Sistema profissional de treinamento de artes marciais com exercícios, perguntas de revisão e técnicas para competição."
+        }
+        SiteLanguage.Japanese -> when (app.id) {
+            "1" -> "縦画面に最適化された見下ろし型の電気自動車運転シミュレーター。スマートな予約システムとオンライン大会を搭載。"
+            "2" -> "EPS、ROE、ROICなど企業の財務指標を追跡し、資産管理に役立てるアプリです。"
+            else -> "練習メニュー、復習問題、試合向けの技術ガイドを備えた武道トレーニングアプリです。"
+        }
+        SiteLanguage.Korean -> when (app.id) {
+            "1" -> "세로 화면에 최적화된 탑다운 전기차 운전 시뮬레이터로 스마트 예약 시스템과 온라인 대회를 제공합니다."
+            "2" -> "EPS, ROE, ROIC 등 기업 재무 지표를 추적하고 자산 관리를 돕습니다."
+            else -> "운동, 복습 문제, 경기 수준의 기술 안내를 제공하는 전문 무술 트레이닝 앱입니다."
+        }
+        SiteLanguage.Chinese -> when (app.id) {
+            "1" -> "俯视角电动车驾驶模拟游戏，针对竖屏优化，包含智能预约系统和在线赛事。"
+            "2" -> "跟踪 EPS、ROE、ROIC 等企业财务指标，并辅助进行资产管理。"
+            else -> "专业武术训练系统，提供练习、复习题和比赛标准的技术指导。"
+        }
+        SiteLanguage.Indonesian -> when (app.id) {
+            "1" -> "Simulator mengemudi mobil listrik tampak atas yang dioptimalkan untuk layar potret, dengan pemesanan cerdas dan turnamen online."
+            "2" -> "Lacak metrik keuangan bisnis seperti EPS, ROE, dan ROIC dengan alat pengelolaan aset yang cerdas."
+            else -> "Sistem latihan bela diri profesional dengan latihan, soal ulasan, dan panduan teknik standar kompetisi."
+        }
+        SiteLanguage.French -> when (app.id) {
+            "1" -> "Simulateur de conduite de voiture électrique en vue de dessus, optimisé pour le mode portrait, avec réservation intelligente et tournois en ligne."
+            "2" -> "Suivez les indicateurs financiers d’entreprise comme EPS, ROE et ROIC avec des outils intelligents de gestion d’actifs."
+            else -> "Système professionnel d’entraînement aux arts martiaux avec exercices, révisions et techniques de compétition."
+        }
+        SiteLanguage.German -> when (app.id) {
+            "1" -> "E-Auto-Fahrsimulation aus der Vogelperspektive, optimiert für Hochformat, mit intelligenter Buchung und Online-Turnieren."
+            "2" -> "Verfolgen Sie Unternehmenskennzahlen wie EPS, ROE und ROIC mit intelligenten Werkzeugen zur Vermögensverwaltung."
+            else -> "Professionelles Kampfkunsttraining mit Übungen, Wiederholungsfragen und wettkampfgerechten Technikhinweisen."
+        }
+    }
+}
 
 val sampleApps = listOf(
     AppProject(
@@ -61,6 +170,16 @@ val sampleApps = listOf(
         downloads = "5K+",
         description = "Hệ thống bài tập, câu hỏi ôn tập và hướng dẫn kỹ thuật luyện tập võ thuật chuyên nghiệp chuẩn thi đấu.",
         iconEmoji = "🥋"
+    ),
+    AppProject(
+        id = "4",
+        title = "MoodPulse",
+        category = "Sức khỏe & thể chất",
+        rating = 0f,
+        downloads = "Mới",
+        description = "MoodPulse giúp bạn ghi nhận cảm xúc mỗi ngày, thêm ghi chú cá nhân và theo dõi hành trình cảm xúc theo thời gian. Nhật ký được lưu trên thiết bị; bạn có thể bật lời nhắc và bảo vệ ứng dụng bằng mã PIN.",
+        iconEmoji = "",
+        iconResource = Res.drawable.moodpulse
     )
 )
 
@@ -68,14 +187,16 @@ val sampleApps = listOf(
 @Composable
 fun GooglePlayPortfolioApp() {
     var isDarkTheme by remember { mutableStateOf(false) }
-    var selectedCategory by remember { mutableStateOf("Tất cả") }
+    var language by remember { mutableStateOf(detectSiteLanguage()) }
+    var selectedCategory by remember { mutableStateOf("") }
     var selectedApp by remember { mutableStateOf<AppProject?>(null) }
 
-    val categories = listOf("Tất cả", "Trò chơi", "Năng suất", "Thể thao")
-    val filteredApps = if (selectedCategory == "Tất cả") {
+    val copy = strings(language)
+    val categories = listOf(copy.all) + copy.categories
+    val filteredApps = if (selectedCategory.isEmpty() || selectedCategory == copy.all) {
         sampleApps
     } else {
-        sampleApps.filter { it.category == selectedCategory }
+        sampleApps.filterIndexed { index, _ -> copy.appCategories.getOrNull(index) == selectedCategory }
     }
 
     MaterialTheme(
@@ -110,11 +231,32 @@ fun GooglePlayPortfolioApp() {
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text("GreenEye", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                                Text("Google Play Verified Developer", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                                Text(copy.verified, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     },
                     actions = {
+                        var languageMenuExpanded by remember { mutableStateOf(false) }
+                        Box {
+                            TextButton(onClick = { languageMenuExpanded = true }) {
+                                Text(language.label, fontSize = 12.sp)
+                            }
+                            DropdownMenu(
+                                expanded = languageMenuExpanded,
+                                onDismissRequest = { languageMenuExpanded = false }
+                            ) {
+                                SiteLanguage.entries.forEach { option ->
+                                    DropdownMenuItem(
+                                        text = { Text(option.label) },
+                                        onClick = {
+                                            language = option
+                                            selectedCategory = ""
+                                            languageMenuExpanded = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
                         IconButton(onClick = { isDarkTheme = !isDarkTheme }) {
 //                            Icon(
 //                                imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
@@ -141,9 +283,9 @@ fun GooglePlayPortfolioApp() {
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
-                            Text("Chào mừng đến với không gian ứng dụng của tôi", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            Text(copy.welcome, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text("Khám phá các sản phẩm ứng dụng di động và trò chơi chất lượng cao được phát hành chính thức trên Google Play.", fontSize = 14.sp)
+                            Text(copy.intro, fontSize = 14.sp)
                         }
                     }
                 }
@@ -163,20 +305,21 @@ fun GooglePlayPortfolioApp() {
 
                 // App Grid / List
                 items(filteredApps) { app ->
-                    AppItemCard(app = app, onClick = { selectedApp = app })
+                    AppItemCard(app = app, language = language, onClick = { selectedApp = app })
                 }
             }
 
             // Detail Dialog
             selectedApp?.let { app ->
-                AppDetailDialog(app = app, onDismiss = { selectedApp = null })
+                AppDetailDialog(app = app, language = language, onDismiss = { selectedApp = null })
             }
         }
     }
 }
 
 @Composable
-fun AppItemCard(app: AppProject, onClick: () -> Unit) {
+fun AppItemCard(app: AppProject, language: SiteLanguage, onClick: () -> Unit) {
+    val copy = strings(language)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -190,25 +333,33 @@ fun AppItemCard(app: AppProject, onClick: () -> Unit) {
         ) {
             Box(
                 modifier = Modifier
-                    .size(60.dp)
+                    .size(76.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(app.iconEmoji, fontSize = 28.sp)
+                if (app.iconResource != null) {
+                    Image(
+                        painter = painterResource(app.iconResource),
+                        contentDescription = "Biểu tượng ${app.title}",
+                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp))
+                    )
+                } else {
+                    Text(app.iconEmoji, fontSize = 28.sp)
+                }
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(app.title, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Spacer(modifier = Modifier.height(2.dp))
-                Text(app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
+                Text(copy.appCategories.getOrNull(app.id.toIntOrNull()?.minus(1) ?: -1) ?: app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
 //                    Icon(Icons.Default.Star, contentDescription = null, tint = Color(0xFFFFB300), modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(2.dp))
                     Text("${app.rating}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("📥 ${app.downloads}", fontSize = 12.sp, color = Color.Gray)
+                    Text("📥 ${if (app.id == "4") copy.newLabel else app.downloads}", fontSize = 12.sp, color = Color.Gray)
                 }
             }
 //            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color.Gray)
@@ -217,7 +368,8 @@ fun AppItemCard(app: AppProject, onClick: () -> Unit) {
 }
 
 @Composable
-fun AppDetailDialog(app: AppProject, onDismiss: () -> Unit) {
+fun AppDetailDialog(app: AppProject, language: SiteLanguage, onDismiss: () -> Unit) {
+    val copy = strings(language)
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -227,23 +379,42 @@ fun AppDetailDialog(app: AppProject, onDismiss: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(50.dp)
+                            .size(76.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(app.iconEmoji, fontSize = 24.sp)
+                        if (app.iconResource != null) {
+                            Image(
+                                painter = painterResource(app.iconResource),
+                                contentDescription = "Biểu tượng ${app.title}",
+                                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp))
+                            )
+                        } else {
+                            Text(app.iconEmoji, fontSize = 24.sp)
+                        }
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(app.title, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Text(app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(copy.appCategories.getOrNull(app.id.toIntOrNull()?.minus(1) ?: -1) ?: app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                        if (app.id == "4") {
+                            Text(
+                                text = copy.privacy,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.primary,
+                                textDecoration = TextDecoration.Underline,
+                                modifier = Modifier.clickable {
+                                    kotlinx.browser.window.open("moodpulse/privacy-policy.html", "_blank")
+                                }
+                            )
+                        }
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                Text("Mô tả ứng dụng", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text(copy.appDescription, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Spacer(modifier = Modifier.height(6.dp))
-                Text(app.description, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(localizedAppDescription(app, language), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(24.dp))
                 Button(
                     onClick = { /* Mở link Google Play ở đây */ },
@@ -251,7 +422,7 @@ fun AppDetailDialog(app: AppProject, onDismiss: () -> Unit) {
                 ) {
 //                    Icon(Icons.Default.Download, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Xem trên Google Play")
+                    Text(copy.play)
                 }
             }
         }
