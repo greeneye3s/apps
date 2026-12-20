@@ -405,7 +405,7 @@ fun AppDetailDialog(app: AppProject, language: SiteLanguage, onDismiss: () -> Un
                                 color = MaterialTheme.colorScheme.primary,
                                 textDecoration = TextDecoration.Underline,
                                 modifier = Modifier.clickable {
-                                    kotlinx.browser.window.open("moodpulse/privacy-policy.html", "_blank")
+                                    kotlinx.browser.window.open("moodpulse/privacy-policy.html?lang=${language.tag}", "_blank")
                                 }
                             )
                         }

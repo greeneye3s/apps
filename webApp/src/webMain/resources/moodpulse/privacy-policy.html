@@ -7,7 +7,8 @@
   <title>Chính sách quyền riêng tư — MoodPulse</title>
   <script>
     (() => {
-      const language = (navigator.languages?.[0] || navigator.language || "vi").toLowerCase();
+      const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+      const language = (requestedLanguage || navigator.languages?.[0] || navigator.language || "vi").toLowerCase();
       const pageByLanguage = {
         vi: "privacy-policy.html",
         en: "privacy-policy-en.html",
