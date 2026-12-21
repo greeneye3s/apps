@@ -23,6 +23,7 @@ import androidx.compose.ui.window.Dialog
 import greeneye.shared.generated.resources.Res
 import greeneye.shared.generated.resources.greeneye
 import greeneye.shared.generated.resources.moodpulse
+import greeneye.shared.generated.resources.irregularverbs
 import org.jetbrains.compose.resources.painterResource
 
 // Dữ liệu mẫu ứng dụng
@@ -34,7 +35,8 @@ data class AppProject(
     val downloads: String,
     val description: String,
     val iconEmoji: String,
-    val iconResource: org.jetbrains.compose.resources.DrawableResource? = null
+    val iconResource: org.jetbrains.compose.resources.DrawableResource? = null,
+    val localizedTitle: String? = null
 )
 
 enum class SiteLanguage(val tag: String, val label: String) {
@@ -66,16 +68,16 @@ private data class SiteStrings(
 )
 
 private fun strings(language: SiteLanguage): SiteStrings = when (language) {
-    SiteLanguage.Vietnamese -> SiteStrings("Nhà phát triển đã xác minh trên Google Play", "Chào mừng đến với không gian ứng dụng của tôi", "Khám phá các sản phẩm ứng dụng di động và trò chơi chất lượng cao được phát hành chính thức trên Google Play.", "Tất cả", listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất"), listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất"), "Mới", "Chính sách quyền riêng tư", "Mô tả ứng dụng", "Xem trên Google Play")
-    SiteLanguage.English -> SiteStrings("Google Play Verified Developer", "Welcome to my app portfolio", "Explore quality mobile apps and games officially published on Google Play.", "All", listOf("Games", "Productivity", "Sports", "Health & Fitness"), listOf("Games", "Productivity", "Sports", "Health & Fitness"), "New", "Privacy Policy", "About this app", "View on Google Play")
-    SiteLanguage.Spanish -> SiteStrings("Desarrollador verificado de Google Play", "Bienvenido a mi catálogo de aplicaciones", "Descubre aplicaciones y juegos móviles de calidad publicados oficialmente en Google Play.", "Todas", listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar"), listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar"), "Nueva", "Política de privacidad", "Acerca de la aplicación", "Ver en Google Play")
-    SiteLanguage.Portuguese -> SiteStrings("Desenvolvedor verificado do Google Play", "Bem-vindo ao meu portfólio de aplicativos", "Conheça aplicativos e jogos móveis de qualidade publicados oficialmente no Google Play.", "Todos", listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness"), listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness"), "Novo", "Política de Privacidade", "Sobre o aplicativo", "Ver no Google Play")
-    SiteLanguage.Japanese -> SiteStrings("Google Play 認定デベロッパー", "アプリポートフォリオへようこそ", "Google Playで公開されている高品質なアプリやゲームをご覧ください。", "すべて", listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス"), listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス"), "新着", "プライバシーポリシー", "アプリの説明", "Google Playで見る")
-    SiteLanguage.Korean -> SiteStrings("Google Play 인증 개발자", "앱 포트폴리오에 오신 것을 환영합니다", "Google Play에 정식 출시된 고품질 모바일 앱과 게임을 살펴보세요.", "전체", listOf("게임", "생산성", "스포츠", "건강/피트니스"), listOf("게임", "생산성", "스포츠", "건강/피트니스"), "신규", "개인정보 처리방침", "앱 설명", "Google Play에서 보기")
-    SiteLanguage.Chinese -> SiteStrings("Google Play 认证开发者", "欢迎浏览我的应用作品集", "探索已在 Google Play 正式发布的优质移动应用和游戏。", "全部", listOf("游戏", "效率", "体育", "健康与健身"), listOf("游戏", "效率", "体育", "健康与健身"), "新品", "隐私政策", "应用介绍", "在 Google Play 中查看")
-    SiteLanguage.Indonesian -> SiteStrings("Developer Terverifikasi Google Play", "Selamat datang di portofolio aplikasi saya", "Jelajahi aplikasi dan game berkualitas yang resmi dirilis di Google Play.", "Semua", listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran"), listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran"), "Baru", "Kebijakan Privasi", "Tentang aplikasi", "Lihat di Google Play")
-    SiteLanguage.French -> SiteStrings("Développeur vérifié Google Play", "Bienvenue dans mon portfolio d’applications", "Découvrez des applications et jeux mobiles de qualité publiés officiellement sur Google Play.", "Tout", listOf("Jeux", "Productivité", "Sports", "Santé et forme"), listOf("Jeux", "Productivité", "Sports", "Santé et forme"), "Nouveau", "Politique de confidentialité", "À propos de l’application", "Voir sur Google Play")
-    SiteLanguage.German -> SiteStrings("Von Google Play bestätigter Entwickler", "Willkommen in meinem App-Portfolio", "Entdecken Sie hochwertige Apps und Spiele, die offiziell bei Google Play veröffentlicht wurden.", "Alle", listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness"), listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness"), "Neu", "Datenschutzerklärung", "App-Beschreibung", "Bei Google Play ansehen")
+    SiteLanguage.Vietnamese -> SiteStrings("Nhà phát triển đã xác minh trên Google Play", "Chào mừng đến với không gian ứng dụng của tôi", "Khám phá các sản phẩm ứng dụng di động và trò chơi chất lượng cao được phát hành chính thức trên Google Play.", "Tất cả", listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất", "Giáo dục"), listOf("Trò chơi", "Năng suất", "Thể thao", "Sức khỏe & thể chất", "Giáo dục"), "Mới", "Chính sách quyền riêng tư", "Mô tả ứng dụng", "Xem trên Google Play")
+    SiteLanguage.English -> SiteStrings("Google Play Verified Developer", "Welcome to my app portfolio", "Explore quality mobile apps and games officially published on Google Play.", "All", listOf("Games", "Productivity", "Sports", "Health & Fitness", "Education"), listOf("Games", "Productivity", "Sports", "Health & Fitness", "Education"), "New", "Privacy Policy", "About this app", "View on Google Play")
+    SiteLanguage.Spanish -> SiteStrings("Desarrollador verificado de Google Play", "Bienvenido a mi catálogo de aplicaciones", "Descubre aplicaciones y juegos móviles de calidad publicados oficialmente en Google Play.", "Todas", listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar", "Educación"), listOf("Juegos", "Productividad", "Deportes", "Salud y bienestar", "Educación"), "Nueva", "Política de privacidad", "Acerca de la aplicación", "Ver en Google Play")
+    SiteLanguage.Portuguese -> SiteStrings("Desenvolvedor verificado do Google Play", "Bem-vindo ao meu portfólio de aplicativos", "Conheça aplicativos e jogos móveis de qualidade publicados oficialmente no Google Play.", "Todos", listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness", "Educação"), listOf("Jogos", "Produtividade", "Esportes", "Saúde e fitness", "Educação"), "Novo", "Política de Privacidade", "Sobre o aplicativo", "Ver no Google Play")
+    SiteLanguage.Japanese -> SiteStrings("Google Play 認定デベロッパー", "アプリポートフォリオへようこそ", "Google Playで公開されている高品質なアプリやゲームをご覧ください。", "すべて", listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス", "教育"), listOf("ゲーム", "仕事効率化", "スポーツ", "健康＆フィットネス", "教育"), "新着", "プライバシーポリシー", "アプリの説明", "Google Playで見る")
+    SiteLanguage.Korean -> SiteStrings("Google Play 인증 개발자", "앱 포트폴리오에 오신 것을 환영합니다", "Google Play에 정식 출시된 고품질 모바일 앱과 게임을 살펴보세요.", "전체", listOf("게임", "생산성", "스포츠", "건강/피트니스", "교육"), listOf("게임", "생산성", "스포츠", "건강/피트니스", "교육"), "신규", "개인정보 처리방침", "앱 설명", "Google Play에서 보기")
+    SiteLanguage.Chinese -> SiteStrings("Google Play 认证开发者", "欢迎浏览我的应用作品集", "探索已在 Google Play 正式发布的优质移动应用和游戏。", "全部", listOf("游戏", "效率", "体育", "健康与健身", "教育"), listOf("游戏", "效率", "体育", "健康与健身", "教育"), "新品", "隐私政策", "应用介绍", "在 Google Play 中查看")
+    SiteLanguage.Indonesian -> SiteStrings("Developer Terverifikasi Google Play", "Selamat datang di portofolio aplikasi saya", "Jelajahi aplikasi dan game berkualitas yang resmi dirilis di Google Play.", "Semua", listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran", "Pendidikan"), listOf("Game", "Produktivitas", "Olahraga", "Kesehatan & Kebugaran", "Pendidikan"), "Baru", "Kebijakan Privasi", "Tentang aplikasi", "Lihat di Google Play")
+    SiteLanguage.French -> SiteStrings("Développeur vérifié Google Play", "Bienvenue dans mon portfolio d’applications", "Découvrez des applications et jeux mobiles de qualité publiés officiellement sur Google Play.", "Tout", listOf("Jeux", "Productivité", "Sports", "Santé et forme", "Éducation"), listOf("Jeux", "Productivité", "Sports", "Santé et forme", "Éducation"), "Nouveau", "Politique de confidentialité", "À propos de l’application", "Voir sur Google Play")
+    SiteLanguage.German -> SiteStrings("Von Google Play bestätigter Entwickler", "Willkommen in meinem App-Portfolio", "Entdecken Sie hochwertige Apps und Spiele, die offiziell bei Google Play veröffentlicht wurden.", "Alle", listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness", "Bildung"), listOf("Spiele", "Produktivität", "Sport", "Gesundheit & Fitness", "Bildung"), "Neu", "Datenschutzerklärung", "App-Beschreibung", "Bei Google Play ansehen")
 }
 
 private fun moodPulseDescription(language: SiteLanguage): String = when (language) {
@@ -93,6 +95,18 @@ private fun moodPulseDescription(language: SiteLanguage): String = when (languag
 
 private fun localizedAppDescription(app: AppProject, language: SiteLanguage): String {
     if (app.id == "4") return moodPulseDescription(language)
+    if (app.id == "5") return when (language) {
+        SiteLanguage.Vietnamese -> "Irregular Verbs giúp bạn tra cứu và luyện tập động từ bất quy tắc. Ứng dụng hiển thị dạng nguyên thể, quá khứ đơn, quá khứ phân từ, nghĩa tiếng Việt, phiên âm IPA Anh-Mỹ và câu ví dụ kèm bản dịch. Bạn có thể nghe phát âm và luyện tập nhận biết dạng từ cùng nghĩa. Cơ sở dữ liệu từ vựng và tệp âm thanh được đóng gói sẵn trong ứng dụng."
+        SiteLanguage.English -> "Look up and practice English irregular verbs. View the base form, simple past, past participle, Vietnamese meaning, American English IPA, and translated examples. Listen to pronunciation and practice recognizing verb forms and meanings. The vocabulary database and audio files are bundled with the app."
+        SiteLanguage.Spanish -> "Consulta y practica verbos irregulares en inglés. Incluye forma base, pasado simple, participio, significado en vietnamita, transcripción IPA estadounidense y ejemplos traducidos. Escucha la pronunciación y practica las formas y significados. La base de vocabulario y los audios vienen incluidos en la aplicación."
+        SiteLanguage.Portuguese -> "Consulte e pratique verbos irregulares em inglês. Veja a forma base, passado simples, particípio, significado em vietnamita, IPA do inglês americano e exemplos traduzidos. Ouça a pronúncia e pratique formas e significados. O banco de vocabulário e os áudios acompanham o aplicativo."
+        SiteLanguage.Japanese -> "英語の不規則動詞を検索して練習できます。原形、過去形、過去分詞、ベトナム語の意味、アメリカ英語のIPA、訳付き例文を表示します。発音を聞き、活用形や意味を練習できます。語彙データベースと音声はアプリに同梱されています。"
+        SiteLanguage.Korean -> "영어 불규칙 동사를 검색하고 연습할 수 있습니다. 기본형, 과거형, 과거분사, 베트남어 뜻, 미국식 영어 IPA와 번역 예문을 제공합니다. 발음을 듣고 동사 형태와 뜻을 연습하세요. 어휘 데이터베이스와 음성 파일은 앱에 포함되어 있습니다."
+        SiteLanguage.Chinese -> "查询并练习英语不规则动词。查看原形、一般过去式、过去分词、越南语释义、美式英语 IPA 音标及带翻译的例句。您还可以收听发音并练习辨认动词形式和含义。词汇数据库和音频文件均随应用内置。"
+        SiteLanguage.Indonesian -> "Cari dan latih kata kerja tak beraturan bahasa Inggris. Lihat bentuk dasar, simple past, past participle, arti bahasa Vietnam, IPA Inggris Amerika, dan contoh beserta terjemahan. Dengarkan pelafalan dan berlatih mengenali bentuk serta arti kata. Basis data kosakata dan audio disertakan dalam aplikasi."
+        SiteLanguage.French -> "Recherchez et révisez les verbes irréguliers anglais. Consultez la base verbale, le prétérit, le participe passé, le sens en vietnamien, l’IPA américain et des exemples traduits. Écoutez la prononciation et entraînez-vous aux formes et aux sens. La base de vocabulaire et les fichiers audio sont intégrés à l’application."
+        SiteLanguage.German -> "Schlagen Sie englische unregelmäßige Verben nach und üben Sie sie. Sehen Sie Grundform, Simple Past, Partizip, vietnamesische Bedeutung, amerikanische IPA-Lautschrift und übersetzte Beispiele. Hören Sie die Aussprache und üben Sie Formen und Bedeutungen. Wortschatzdatenbank und Audiodateien sind in der App enthalten."
+    }
     return when (language) {
         SiteLanguage.Vietnamese -> app.description
         SiteLanguage.English -> when (app.id) {
@@ -143,6 +157,9 @@ private fun localizedAppDescription(app: AppProject, language: SiteLanguage): St
     }
 }
 
+private fun localizedAppTitle(app: AppProject, language: SiteLanguage): String =
+    if (app.id == "5" && language == SiteLanguage.Vietnamese) "Irregular Verbs" else app.title
+
 val sampleApps = listOf(
     AppProject(
         id = "1",
@@ -180,6 +197,16 @@ val sampleApps = listOf(
         description = "MoodPulse giúp bạn ghi nhận cảm xúc mỗi ngày, thêm ghi chú cá nhân và theo dõi hành trình cảm xúc theo thời gian. Nhật ký được lưu trên thiết bị; bạn có thể bật lời nhắc và bảo vệ ứng dụng bằng mã PIN.",
         iconEmoji = "",
         iconResource = Res.drawable.moodpulse
+    ),
+    AppProject(
+        id = "5",
+        title = "Irregular Verbs",
+        category = "Giáo dục",
+        rating = 0f,
+        downloads = "Mới",
+        description = "",
+        iconEmoji = "",
+        iconResource = Res.drawable.irregularverbs
     )
 )
 
@@ -350,7 +377,7 @@ fun AppItemCard(app: AppProject, language: SiteLanguage, onClick: () -> Unit) {
             }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(app.title, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(localizedAppTitle(app, language), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(copy.appCategories.getOrNull(app.id.toIntOrNull()?.minus(1) ?: -1) ?: app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
                 Spacer(modifier = Modifier.height(4.dp))
@@ -396,7 +423,7 @@ fun AppDetailDialog(app: AppProject, language: SiteLanguage, onDismiss: () -> Un
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
-                        Text(app.title, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(localizedAppTitle(app, language), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text(copy.appCategories.getOrNull(app.id.toIntOrNull()?.minus(1) ?: -1) ?: app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
                         if (app.id == "4") {
                             Text(
