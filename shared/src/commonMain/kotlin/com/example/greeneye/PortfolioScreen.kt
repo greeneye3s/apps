@@ -24,6 +24,7 @@ import greeneye.shared.generated.resources.Res
 import greeneye.shared.generated.resources.greeneye
 import greeneye.shared.generated.resources.moodpulse
 import greeneye.shared.generated.resources.irregularverbs
+import greeneye.shared.generated.resources.drivinglicense
 import org.jetbrains.compose.resources.painterResource
 
 // Dữ liệu mẫu ứng dụng
@@ -107,6 +108,18 @@ private fun localizedAppDescription(app: AppProject, language: SiteLanguage): St
         SiteLanguage.French -> "Recherchez et révisez les verbes irréguliers anglais. Consultez la base verbale, le prétérit, le participe passé, le sens en vietnamien, l’IPA américain et des exemples traduits. Écoutez la prononciation et entraînez-vous aux formes et aux sens. La base de vocabulaire et les fichiers audio sont intégrés à l’application."
         SiteLanguage.German -> "Schlagen Sie englische unregelmäßige Verben nach und üben Sie sie. Sehen Sie Grundform, Simple Past, Partizip, vietnamesische Bedeutung, amerikanische IPA-Lautschrift und übersetzte Beispiele. Hören Sie die Aussprache und üben Sie Formen und Bedeutungen. Wortschatzdatenbank und Audiodateien sind in der App enthalten."
     }
+    if (app.id == "6") return when (language) {
+        SiteLanguage.Vietnamese -> "Ứng dụng ôn thi bằng lái xe máy với câu hỏi lý thuyết, tài liệu, mẹo học và mô phỏng thực hành. Tiến độ và câu trả lời được xử lý trên thiết bị. Ứng dụng tích hợp Firebase Analytics và Crashlytics để thống kê hoạt động và chẩn đoán lỗi."
+        SiteLanguage.English -> "Prepare for the motorcycle driving license exam with theory questions, study materials, learning tips, and practice simulations. Progress and answers are handled on your device. Firebase Analytics and Crashlytics support usage insights and diagnostics."
+        SiteLanguage.Spanish -> "Prepárate para el examen de conducir motocicletas con preguntas teóricas, materiales, consejos y simulaciones prácticas. El progreso y las respuestas se procesan en tu dispositivo. Firebase Analytics y Crashlytics ayudan con estadísticas y diagnósticos."
+        SiteLanguage.Portuguese -> "Prepare-se para a prova de habilitação de motocicleta com questões teóricas, materiais, dicas e simulados. O progresso e as respostas são processados no dispositivo. Firebase Analytics e Crashlytics auxiliam nas métricas e no diagnóstico."
+        SiteLanguage.Japanese -> "二輪免許試験に向けて、学科問題、教材、学習のコツ、模擬練習で学べます。進捗と回答は端末で処理されます。Firebase AnalyticsとCrashlyticsを利用して利用状況の分析と不具合診断を行います。"
+        SiteLanguage.Korean -> "이륜차 운전면허 시험을 이론 문제, 학습 자료, 학습 팁, 모의 연습으로 준비하세요. 학습 진행과 답변은 기기에서 처리됩니다. Firebase Analytics와 Crashlytics로 사용 통계와 오류 진단을 지원합니다."
+        SiteLanguage.Chinese -> "通过理论题、学习资料、学习技巧和模拟练习准备摩托车驾照考试。学习进度和答案在设备上处理。应用集成 Firebase Analytics 和 Crashlytics，用于使用情况统计和故障诊断。"
+        SiteLanguage.Indonesian -> "Persiapkan ujian SIM sepeda motor dengan soal teori, materi belajar, tips, dan simulasi latihan. Kemajuan dan jawaban diproses di perangkat. Firebase Analytics dan Crashlytics membantu statistik penggunaan dan diagnosis masalah."
+        SiteLanguage.French -> "Préparez l’examen du permis moto avec des questions théoriques, des ressources, des conseils et des simulations. La progression et les réponses sont traitées sur l’appareil. Firebase Analytics et Crashlytics contribuent aux statistiques et au diagnostic."
+        SiteLanguage.German -> "Bereiten Sie sich mit Theoriefragen, Lernmaterialien, Tipps und Prüfungssimulationen auf die Motorradführerscheinprüfung vor. Fortschritt und Antworten werden auf dem Gerät verarbeitet. Firebase Analytics und Crashlytics unterstützen Nutzungsstatistiken und Fehlerdiagnosen."
+    }
     return when (language) {
         SiteLanguage.Vietnamese -> app.description
         SiteLanguage.English -> when (app.id) {
@@ -157,8 +170,22 @@ private fun localizedAppDescription(app: AppProject, language: SiteLanguage): St
     }
 }
 
-private fun localizedAppTitle(app: AppProject, language: SiteLanguage): String =
-    if (app.id == "5" && language == SiteLanguage.Vietnamese) "Irregular Verbs" else app.title
+private fun localizedAppTitle(app: AppProject, language: SiteLanguage): String = when (app.id) {
+    "5" -> "Irregular Verbs"
+    "6" -> when (language) {
+        SiteLanguage.Vietnamese -> "Luyện thi bằng lái xe máy"
+        SiteLanguage.English -> "Motorcycle License Exam Prep"
+        SiteLanguage.Spanish -> "Preparación para el permiso de moto"
+        SiteLanguage.Portuguese -> "Preparação para habilitação de moto"
+        SiteLanguage.Japanese -> "二輪免許 試験対策"
+        SiteLanguage.Korean -> "이륜차 운전면허 시험 준비"
+        SiteLanguage.Chinese -> "摩托车驾照考试练习"
+        SiteLanguage.Indonesian -> "Persiapan Ujian SIM Motor"
+        SiteLanguage.French -> "Préparation au permis moto"
+        SiteLanguage.German -> "Motorradführerschein Prüfungstrainer"
+    }
+    else -> app.title
+}
 
 val sampleApps = listOf(
     AppProject(
@@ -207,6 +234,16 @@ val sampleApps = listOf(
         description = "",
         iconEmoji = "",
         iconResource = Res.drawable.irregularverbs
+    ),
+    AppProject(
+        id = "6",
+        title = "Luyện thi bằng lái xe máy",
+        category = "Giáo dục",
+        rating = 0f,
+        downloads = "Mới",
+        description = "",
+        iconEmoji = "",
+        iconResource = Res.drawable.drivinglicense
     )
 )
 
@@ -425,14 +462,19 @@ fun AppDetailDialog(app: AppProject, language: SiteLanguage, onDismiss: () -> Un
                     Column {
                         Text(localizedAppTitle(app, language), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text(copy.appCategories.getOrNull(app.id.toIntOrNull()?.minus(1) ?: -1) ?: app.category, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
-                        if (app.id == "4") {
+                        if (app.id == "4" || app.id == "6") {
                             Text(
                                 text = copy.privacy,
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.primary,
                                 textDecoration = TextDecoration.Underline,
                                 modifier = Modifier.clickable {
-                                    kotlinx.browser.window.open("moodpulse/privacy-policy.html?lang=${language.tag}", "_blank")
+                                    val policyUrl = if (app.id == "4") {
+                                        "moodpulse/privacy-policy.html?lang=${language.tag}"
+                                    } else {
+                                        "driving-license/privacy-policy.html"
+                                    }
+                                    kotlinx.browser.window.open(policyUrl, "_blank")
                                 }
                             )
                         }
